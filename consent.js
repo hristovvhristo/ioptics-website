@@ -1,7 +1,7 @@
 /* Банер за бисквитки + Meta пиксел (зарежда се само след съгласие) */
 /* Брояч на посещенията: Cloudflare Web Analytics (без бисквитки, зарежда се винаги) */
 (function () {
-  var CF_TOKEN = '__CF_TOKEN__';
+  var CF_TOKEN = '0acd2efa6c174c759172b96abf30a620';
   if (location.hostname !== 'ioptics-bg.com' && location.hostname !== 'www.ioptics-bg.com') return;
   var s = document.createElement('script');
   s.defer = true;
