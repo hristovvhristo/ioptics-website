@@ -1,4 +1,15 @@
 /* Банер за бисквитки + Meta пиксел (зарежда се само след съгласие) */
+/* Брояч на посещенията: Cloudflare Web Analytics (без бисквитки, зарежда се винаги) */
+(function () {
+  var CF_TOKEN = '0acd2efa6c174c759172b96abf30a620';
+  if (location.hostname !== 'ioptics-bg.com' && location.hostname !== 'www.ioptics-bg.com') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+  document.head.appendChild(s);
+})();
+
 (function () {
   var PIXEL_ID = '2741484589602199';
   var KEY = 'ioptics-consent';
