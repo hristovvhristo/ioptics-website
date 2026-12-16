@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Онлайн тест за зрението – безплатен | i.Optics Самоков</title>
-<meta name="description" content="Безплатен онлайн тест за зрението от i.Optics: острота за всяко око, контраст, астигматизъм, цветно зрение и решетка на Амслер. Резултат за 2–7 минути.">
+<title>Онлайн тест за зрението и астигматизъм – безплатен | i.Optics</title>
+<meta name="description" content="Безплатен очен тест онлайн за 2–7 минути: острота на всяко око, астигматизъм, контраст, цветно зрение и решетка на Амслер. Проверете се още сега.">
 <link rel="canonical" href="https://ioptics-bg.com/test">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="i.Optics">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:url" content="https://ioptics-bg.com/test">
-<meta property="og:title" content="Онлайн тест за зрението – безплатен | i.Optics Самоков">
-<meta property="og:description" content="Безплатен онлайн тест за зрението от i.Optics: острота за всяко око, контраст, астигматизъм, цветно зрение и решетка на Амслер. Резултат за 2–7 минути.">
+<meta property="og:title" content="Онлайн тест за зрението и астигматизъм – безплатен | i.Optics">
+<meta property="og:description" content="Безплатен очен тест онлайн за 2–7 минути: острота на всяко око, астигматизъм, контраст, цветно зрение и решетка на Амслер. Проверете се още сега.">
 <meta property="og:image" content="https://ioptics-bg.com/images/iris_banner.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Онлайн тест за зрението – безплатен | i.Optics Самоков">
-<meta name="twitter:description" content="Безплатен онлайн тест за зрението от i.Optics: острота за всяко око, контраст, астигматизъм, цветно зрение и решетка на Амслер. Резултат за 2–7 минути.">
+<meta name="twitter:title" content="Онлайн тест за зрението и астигматизъм – безплатен | i.Optics">
+<meta name="twitter:description" content="Безплатен очен тест онлайн за 2–7 минути: острота на всяко око, астигматизъм, контраст, цветно зрение и решетка на Амслер. Проверете се още сега.">
 <meta name="twitter:image" content="https://ioptics-bg.com/images/iris_banner.jpg">
 <link rel="icon" href="/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,8 +101,8 @@ ul.dots{margin:12px 0 20px;padding-left:20px;color:var(--muted)}
 <body>
 <div class="wrap">
   <div class="top">
-    <a href="index.html" aria-label="i.Optics – начало"><img src="images/logo.png" alt="i.Optics – оптика в Самоков"></a>
-    <a class="back" href="index.html">← Към сайта</a>
+    <a href="/" aria-label="i.Optics – начало"><img src="images/logo.png" alt="i.Optics – оптика в Самоков"></a>
+    <a class="back" href="/">← Към сайта</a>
   </div>
   <main id="app" class="card" aria-live="polite"></main>
   <p class="fine" style="margin-top:16px">Тестът е ориентировъчен и не замества преглед при очен специалист. Резултатите не се записват и не се изпращат никъде, освен ако сами не ги споделите.</p>
@@ -136,7 +136,7 @@ function start(){
   '<div class="modes" role="group" aria-label="Вид тест">'+
   '<button class="choice" id="m-quick" type="button"><b>Бърз тест</b><small>Зрителна острота – всяко око поотделно.</small><span class="t">около 2 минути</span></button>'+
   '<button class="choice" id="m-full" type="button"><b>Пълен тест</b><small>Острота, контраст, астигматизъм, цветове, четене отблизо и решетка на Амслер.</small><span class="t">около 7 минути</span></button>'+
-  '</div><p class="note" style="margin-top:14px">Искате само да отговорите на въпроси? <a href="vaprosnik.html">Въпросник за 2 минути</a></p>');
+  '</div><p class="note" style="margin-top:14px">Искате само да отговорите на въпроси? <a href="/vaprosnik">Въпросник за 2 минути</a></p>');
   on('m-quick',function(){S.mode='quick';S.r={};setup()});
   on('m-full',function(){S.mode='full';S.r={};setup()});
 }
@@ -356,7 +356,7 @@ function results(){
     var n=R.near,nst=n===5||n===6?'ok':(n===8||n===10?'warn':'alert');
     cards.push(['Четене отблизо',n===0?'Затруднено':(nst==='ok'?'Добре':'Затруднено'),nst]);share.push('Четене: '+(n?'N'+n:'нито един ред'));
     if(nst!=='ok'){
-      if(S.age==='a40'||S.age==='a55')recs.push('Затрудненото четене след 40-ата година най-често е пресбиопия – естествено намаляване на фокусирането отблизо. Прогресивните очила решават това с един чифт за всички разстояния. <a href="progresivni-ochila.html">Вижте как работим с прогресивни очила →</a>');
+      if(S.age==='a40'||S.age==='a55')recs.push('Затрудненото четене след 40-ата година най-често е пресбиопия – естествено намаляване на фокусирането отблизо. Прогресивните очила решават това с един чифт за всички разстояния. <a href="/progresivni-ochila">Вижте как работим с прогресивни очила →</a>');
       else recs.push('Четенето отблизо е затруднено. При тази възраст причината може да е далекогледство или умора от екрана – препоръчваме измерване.');
     }
     var mR=R.amsR,mL=R.amsL;
@@ -374,7 +374,7 @@ function results(){
   '<div class="notice info"><h3>Какво означава</h3><ul class="dots" style="margin:8px 0 0;color:inherit">'+recs.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>'+
   '<div class="cta"><div><h3 style="margin:0 0 4px">Проверете със сигурност</h3><p>Анализ на зрението с Visionix VX120+ – рефракция, налягане, скрийнинг за глаукома и катаракта. Тел. 0883 330 599</p></div><a class="btn primary" href="'+CAL+'" target="_blank" rel="noopener">Запазете час</a></div>'+
   '<div class="row"><button class="btn" id="viber" type="button">Изпратете резултата по Viber</button><button class="btn" id="copy" type="button">Копирайте резултата</button></div><p class="note" id="cmsg" role="status"></p><p class="note">Не се копира? <a href="#" id="vfwd">Изпратете текста директно през Viber</a> и изберете i.Optics от списъка.</p><pre id="rtext" hidden style="white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font:inherit;font-size:14px;user-select:all"></pre>'+
-  (S.mode==='full'?'<div class="notice warn"><h3>Последна стъпка</h3><p>Отговорете на 7 кратки въпроса за начина ви на живот и ще ви препоръчаме вид лещи.</p><a class="btn primary" href="vaprosnik.html" style="margin-top:12px">Към въпросника</a></div>':'<div class="notice warn"><h3>Искате по-пълна картина?</h3><p>Пълният тест проверява и контраст, астигматизъм, цветове, четене и решетка на Амслер.</p><button class="btn primary" id="full" type="button" style="margin-top:12px">Направете пълния тест</button></div>')+
+  (S.mode==='full'?'<div class="notice warn"><h3>Последна стъпка</h3><p>Отговорете на 7 кратки въпроса за начина ви на живот и ще ви препоръчаме вид лещи.</p><a class="btn primary" href="/vaprosnik" style="margin-top:12px">Към въпросника</a></div>':'<div class="notice warn"><h3>Искате по-пълна картина?</h3><p>Пълният тест проверява и контраст, астигматизъм, цветове, четене и решетка на Амслер.</p><button class="btn primary" id="full" type="button" style="margin-top:12px">Направете пълния тест</button></div>')+
   '<div class="row"><button class="btn" id="again" type="button">Започнете отначало</button></div></div>');
   function syncCopy(){var t=document.createElement('textarea');t.value=stext;t.setAttribute('readonly','');t.style.position='absolute';t.style.left='-9999px';t.style.fontSize='16px';document.body.appendChild(t);
     t.focus();t.select();t.setSelectionRange(0,stext.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}

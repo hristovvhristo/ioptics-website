@@ -53,7 +53,7 @@
     b.innerHTML =
       '<p style="margin:0 0 14px">Използваме бисквитки за измерване на рекламите ни във Facebook и Instagram. ' +
       'Можете да откажете – сайтът работи и без тях. ' +
-      '<a href="politika-poveritelnost.html" style="color:#2F45D8">Политика за поверителност</a></p>' +
+      '<a href="/politika-poveritelnost" style="color:#2F45D8">Политика за поверителност</a></p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">' +
       '<button type="button" data-c="no" style="font:inherit;font-weight:600;cursor:pointer;padding:10px 20px;border-radius:999px;' +
       'border:1px solid #C3CFDA;background:#FFFFFF;color:#10233A">Отказвам</button>' +
