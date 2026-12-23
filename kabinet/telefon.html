@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дистанционно | Кабинет</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10233A">
+<link rel="icon" href="/images/logo.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#10233A;color:#fff;font:17px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:460px;margin:0 auto;padding:14px 16px max(20px,env(safe-area-inset-bottom));min-height:100vh}
+#st{margin:0 0 12px;font-size:15px;color:#FFC98A}
+#st.ok{color:#9FE089}
+h1{font-size:21px;margin:0;line-height:1.25}
+#val{margin:4px 0 14px;min-height:2.8em;color:#C6D2DE;font-size:16px}
+button{font:inherit;font-weight:600;color:#fff;background:#24405F;border:0;border-radius:16px;min-height:60px;padding:10px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:active{background:#4A62E8}
+button:focus-visible{outline:3px solid #fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.big button{min-height:92px;font-size:20px;background:#2F45D8}
+.big button:active{background:#5B70F5}
+button[aria-pressed=true]{background:#fff;color:#10233A}
+.w{width:100%;margin-bottom:10px}
+.off{opacity:.45;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+  <p id="st" role="status">Свързване…</p>
+  <div id="ui" class="off" hidden>
+    <section id="home"><h1>Изберете тест</h1><p id="hval"></p><div class="g" id="tests"></div></section>
+    <section id="test" hidden>
+      <h1 id="ttl"></h1><p id="val"></p>
+      <div class="g big" id="ud"><button data-k="up">▲ По-едро</button><button data-k="down">▼ По-дребно</button></div>
+      <div class="g" id="modes"></div>
+      <div class="g" id="lr"><button data-k="left">◀ Вид</button><button data-k="right">Вид ▶</button></div>
+      <button class="w" id="ok" data-k="ok">Разбъркай знаците</button>
+      <button class="w" data-k="info">Скрий / покажи реда долу</button>
+      <button class="w" data-k="back">Смени теста</button>
+    </section>
+  </div>
+</main>
+<script src="remote.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, KEY = 'kabinet.phone.room';
+  var link = null, tv = false, online = false, got = false;
+  function room() {
+    var r = (location.hash.match(/r=([A-Za-z0-9_-]+)/) || [])[1];
+    try { if (KabinetLink.valid(r)) localStorage.setItem(KEY, r); else r = localStorage.getItem(KEY); } catch (e) {}
+    return KabinetLink.valid(r) ? r : '';
+  }
+  function status(text, ok) { $('st').textContent = text; $('st').className = ok ? 'ok' : ''; $('ui').classList.toggle('off', !ok); }
+  function show() {
+    if (!online) status('Няма връзка. Опитвам отново…');
+    else if (!tv) status('Екранът не е свързан. Отворете Кабинета на телевизора. Ако кодът е сменен, сканирайте новия.');
+    else status('● Свързан с екрана', true);
+  }
+  function btn(text, attr, val, pressed) {
+    var b = document.createElement('button'); b.textContent = text; b.setAttribute(attr, val);
+    if (pressed !== undefined) b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    return b;
+  }
+  function fill(el, list) { el.textContent = ''; list.forEach(function (b) { el.appendChild(b); }); }
+  function state(m) {
+    got = true; $('ui').hidden = false;
+    $('test').hidden = !m.key; $('home').hidden = !!m.key;
+    if (!m.key) { fill($('tests'), (m.tests || []).map(function (t) { return btn(t[1], 'data-open', t[0]); })); return; }
+    $('ttl').textContent = m.title; $('val').textContent = m.value;
+    $('ud').hidden = !m.ud; $('ok').hidden = !m.ok;
+    $('modes').hidden = !m.modes; $('lr').hidden = !!m.modes || !m.lr;
+    if (m.modes) fill($('modes'), m.modes.map(function (n, i) { return btn(n.charAt(0).toUpperCase() + n.slice(1), 'data-mode', i, i === m.mode); }));
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !link) return;
+    var m = b.dataset.open ? { open: b.dataset.open } : b.dataset.mode ? { mode: +b.dataset.mode } : { k: b.dataset.k };
+    m.t = 'cmd';
+    if (link.send(m) && navigator.vibrate) { try { navigator.vibrate(12); } catch (x) {} }
+  });
+  function start() {
+    if (link) link.close();
+    online = tv = false;
+    var r = room();
+    if (!r) { status('Сканирайте кода от екрана: Кабинет → „Телефон“.'); return; }
+    link = KabinetLink.connect(r, 'phone', {
+      status: function (s) {
+        online = s === 'on'; if (!online) tv = false;
+        if (s === 'replaced') status('Свързани са твърде много телефони. Презаредете страницата, за да се върнете.'); else show();
+      },
+      msg: function (m) { if (m.t === 'tv') { tv = !!m.on; show(); } else if (m.t === 'state') { tv = true; state(m); show(); } }
+    });
+  }
+  window.addEventListener('hashchange', start);
+  document.addEventListener('visibilitychange', function () { if (link && document.visibilityState === 'visible') link.wake(); });
+  start();
+})();
+</script>
+</body>
+</html>

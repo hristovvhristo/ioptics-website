@@ -76,6 +76,10 @@ input:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
 .cardbox{display:grid;place-items:center;min-height:40vh;background:var(--surface);border-radius:20px;padding:20px;overflow:hidden}
 .card{border:3px solid var(--accent);background:rgba(47,69,216,.12);border-radius:3.2%/5%;box-sizing:border-box;flex:none}
 .calinfo{font-family:var(--display);font-weight:500;font-size:1.05em;margin:.9em 0 0;font-variant-numeric:tabular-nums}
+.lbox{display:flex;gap:2em;align-items:center;flex-wrap:wrap}
+.lbox>div:last-child{flex:1 1 18em}
+.qr{width:min(46vh,80vw,420px);background:#fff;border-radius:20px;overflow:hidden;flex:none}
+.qr svg{display:block;width:100%;height:auto}
 /* Нисък екран (телевизионна приставка показва 960×540): всичко да се събира без превъртане */
 @media (max-height:620px){
   .view{padding-block:18px 14px}
@@ -175,6 +179,7 @@ body.testing{overflow:hidden}
   <section class="view" id="k-home"></section>
   <section class="view" id="k-settings" hidden></section>
   <section class="view" id="k-calib" hidden></section>
+  <section class="view" id="k-link" hidden></section>
   <section id="k-test" hidden>
     <div id="k-stage"></div>
     <div id="k-info"></div>
@@ -187,6 +192,8 @@ body.testing{overflow:hidden}
 </div>
 
 <script src="firebase-config.js"></script>
+<script src="qrcode.js"></script>
+<script src="remote.js"></script>
 <script src="kabinet.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
