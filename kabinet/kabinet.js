@@ -3,7 +3,7 @@
    цветни бутони на телевизионното дистанционно. Работи и с мишка/тъч. */
 (function () {
   'use strict';
-  var VERSION = '1.3.1';
+  var VERSION = '1.4.0';
 
   /* ---------- Настройки ----------
      На устройството (важат за конкретния екран и стая): калибриране, разстояние, огледало.
@@ -99,7 +99,18 @@
   };
   var E_SHAPE = '<rect x="0" y="0" width="5" height="1"/><rect x="0" y="2" width="5" height="1"/><rect x="0" y="4" width="5" height="1"/><rect x="0" y="0" width="1" height="5"/>';
   var LANDOLT = '<path d="' + LANDOLT_D + '"/>';
+  /* Детски картинки: собствени рисунки на същата решетка 5×5 с дебелина на чертата 1.
+     Не са сравнявани с буквите при пациенти, затова стойността с тях е ориентировъчна. */
+  var PICS = {
+    house: '<path d="M.5 2.4 2.5 .7 4.5 2.4V4.5H.5Z"/>',
+    fish: '<ellipse cx="2" cy="2.5" rx="1.5" ry="1.4"/><path d="M3.5 2.5 4.5 1.3V3.7Z"/>',
+    cup: '<path d="M.5 .8H3V4.5H.5ZM3 1.7H4.5V3.6H3"/>',
+    heart: '<path d="M2.5 4.3C.9 3 .5 2.4 .5 1.7 .5 .4 2.1 .3 2.5 1.6 2.9 .3 4.5 .4 4.5 1.7 4.5 2.4 4.1 3 2.5 4.3Z"/>',
+    umbrella: '<path d="M.5 2.6A2 2 0 0 1 4.5 2.6ZM2.5 2.6V4.5H1.2"/>',
+    car: '<path d="M.5 3.3V2.3H1.2L1.8 1H3.3L3.9 2.3H4.5V3.3Z"/><circle cx="1.4" cy="4" r=".5"/><circle cx="3.6" cy="4" r=".5"/>'
+  };
   var SETS = {
+    pics: { name: 'Детски картинки', pool: ['house', 'fish', 'cup', 'heart', 'umbrella', 'car'], note: ' · ориентировъчно' },
     sloan: { name: 'Букви (Sloan)', pool: 'CDHKNORSVZ'.split('') },
     digits: { name: 'Цифри', pool: '023456789'.split('') },
     e: { name: 'Обърнато E', pool: [0, 90, 180, 270] },
@@ -108,6 +119,7 @@
   function optSVG(set, v, px, color) {
     var a = '<svg class="opt" width="' + px.toFixed(2) + '" height="' + px.toFixed(2) + '" viewBox="0 0 5 5" aria-hidden="true">';
     if (set === 'sloan') return a + '<g fill="none" color="' + color + '" stroke="' + color + '" stroke-width="1" stroke-miterlimit="10">' + SLOAN[v] + '</g></svg>';
+    if (set === 'pics') return a + '<g fill="none" stroke="' + color + '" stroke-width="1" stroke-linejoin="round">' + PICS[v] + '</g></svg>';
     if (set === 'digits') return a + '<text x="2.5" y="5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6.98" fill="' + color + '">' + v + '</text></svg>';
     var shape = set === 'e' ? E_SHAPE : LANDOLT;
     return a + '<g fill="' + color + '" transform="rotate(' + v + ' 2.5 2.5)">' + shape + '</g></svg>';
@@ -138,7 +150,7 @@
   var RED = '#D20000', GREEN = '#007800'; // приблизително еднаква яркост
 
   /* ---------- DOM ---------- */
-  var root, home, settings, calib, test, stage, info, ctrls, user;
+  var root, home, settings, calib, linkv, test, stage, info, ctrls, user;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -191,19 +203,25 @@
   function unflip() { return S.mirror ? ' style="transform:translateY(-50%) scaleX(-1)"' : ''; }
 
   function acuityScreen(set) {
+    var note = SETS[set].note || '';
     return {
+      modes: MODES, setMode: function (n) { st.mode = n; },
       title: SETS[set].name, bg: function () { return st.mode === RG ? '#000' : S.inverse ? '#000' : '#fff'; },
       keys: '▲▼ размер · ◀▶ таблица / ред / знак / червено-зелено · 5 или червен бутон – червено-зелено · OK нови знаци',
       render: function () {
-        clampIdx();
+        clampIdx(note && st.mode === 2 ? 0.5 : 0.8); // картинката с рамката е 1,8 пъти по-голяма
         var fg = S.inverse ? '#fff' : '#000', h = '';
         if (st.mode !== RG) st.prevMode = st.mode; // към този режим се връща 5 / червеният бутон
         if (st.mode === RG) {
           rgClamp();
           stage.innerHTML = rgHTML(set);
-          return vaLabel(st.idx) + ' (среден ред) · червено-зелено · ' + fmtDist() + strokeWarn(st.idx + 1);
+          return vaLabel(st.idx) + ' (среден ред) · червено-зелено · ' + fmtDist() + note + strokeWarn(st.idx + 1);
         } else if (st.mode === 2) {
           h = lineHTML(set, itemsFor(set, st.idx, 1), letterPx(st.idx), fg);
+          if (note) { // рамка около картинката: разстояние и дебелина по 1/5 от размера
+            var u = letterPx(st.idx) / 5;
+            h = '<div style="border:' + u.toFixed(2) + 'px solid ' + fg + ';padding:' + u.toFixed(2) + 'px">' + h + '</div>';
+          }
         } else if (st.mode === 1) {
           var px = letterPx(st.idx);
           h = lineHTML(set, itemsFor(set, st.idx, fitCount(px, 5)), px, fg);
@@ -226,7 +244,7 @@
           h += '</div>';
         }
         stage.innerHTML = h;
-        return vaLabel(st.idx) + ' · ' + MODES[st.mode] + ' · ' + fmtDist() + strokeWarn(st.idx);
+        return vaLabel(st.idx) + ' · ' + MODES[st.mode] + ' · ' + fmtDist() + note + strokeWarn(st.idx);
       },
       up: function () { st.idx--; }, down: function () { st.idx++; },
       left: function () { st.mode = (st.mode + MODES.length - 1) % MODES.length; }, right: function () { st.mode = (st.mode + 1) % MODES.length; },
@@ -241,6 +259,7 @@
     digits: acuityScreen('digits'),
     e: acuityScreen('e'),
     c: acuityScreen('c'),
+    pics: acuityScreen('pics'),
     contrast: {
       title: 'Контрастни оптотипи', bg: function () { return '#fff'; },
       keys: '▲▼ размер · ◀▶ контраст · OK нови букви',
@@ -411,7 +430,8 @@
     ['balance', 'Баланс', 'призми или R/G очила'],
     ['contrast', 'Контраст', '100 % → 1,6 %'],
     ['worth', 'Worth 4 точки', 'фузия'],
-    ['maddox', 'Мадокс скала', 'фория в Δ']
+    ['maddox', 'Мадокс скала', 'фория в Δ'],
+    ['pics', 'Детски картинки', 'за деца, които не знаят букви']
   ];
 
   /* ---------- Навигация между екрани ----------
@@ -420,8 +440,8 @@
   var cur = null; // текущ тест
   var navDepth = 0;
   function showView(v) {
-    [home, settings, calib, test].forEach(function (el) { el.hidden = el !== v; });
-    if (v !== test) { cur = null; document.body.classList.remove('testing'); }
+    [home, settings, calib, linkv, test].forEach(function (el) { el.hidden = el !== v; });
+    if (v !== test) { cur = null; document.body.classList.remove('testing'); tell(); }
   }
   function leaveHome() { if (!home.hidden) { try { history.pushState({ kab: 1 }, ''); navDepth++; } catch (e) {} } }
   function openTest(key) {
@@ -446,6 +466,7 @@
     info.innerHTML = '<b>' + esc(cur.title) + '</b> · ' + esc(v) + '<br><span>' + esc(cur.keys) + ' · Назад – меню</span>';
     info.hidden = !S.labels;
     info.style.color = cur.bg() === '#000' ? '#8a9aa6' : '#667788';
+    lastVal = v; tell();
   }
   function goHome() { showView(home); renderHome(); focusFirst(home); }
   function back() {
@@ -453,6 +474,65 @@
     if (navDepth > 0) history.back(); else goHome();
   }
   function onPop() { navDepth = Math.max(0, navDepth - 1); if (home.hidden) goHome(); }
+
+  /* ---------- Телефон като дистанционно ----------
+     Кодът е на устройството: телефонът се сдвоява веднъж с този екран. */
+  var LR = 'kabinet.room.v1', link = null, linkOn = false, phones = 0, lastVal = '';
+  function savedRoom() { try { var r = localStorage.getItem(LR); return window.KabinetLink && KabinetLink.valid(r) ? r : ''; } catch (e) { return ''; } }
+  function phoneURL(room) {
+    var base = location.hostname === 'localhost' ? location.origin : 'https://ioptics-bg.com';
+    return base + '/kabinet/telefon.html#r=' + room;
+  }
+  function tell() { // какво се вижда на екрана – към телефона
+    if (!link || !phones) return;
+    if (!cur) { link.send({ t: 'state', key: '', tests: TILES.map(function (t) { return [t[0], t[1]]; }) }); return; }
+    var key = ''; for (var k in SCREENS) if (SCREENS[k] === cur) key = k;
+    var has = function (s) { return cur.keys.indexOf(s) >= 0; };
+    link.send({ t: 'state', key: key, title: cur.title, value: lastVal, ud: has('▲▼'), lr: has('◀▶'), ok: has('OK'), modes: cur.modes, mode: st.mode });
+  }
+  function onLink(m) {
+    if (!root || root.hidden) return;
+    if (m.t === 'phones') { phones = +m.n || 0; tell(); linkShow(); return; }
+    if (m.t !== 'cmd') return;
+    if (typeof m.open === 'string') { if (Object.prototype.hasOwnProperty.call(SCREENS, m.open)) openTest(m.open); return; }
+    if (!cur) return;
+    if (m.k === 'back') { back(); return; }
+    if (m.k === 'info') { S.labels = !S.labels; savePrefs(); draw(); return; }
+    if (typeof m.mode === 'number') { if (cur.setMode && MODES[m.mode]) { cur.setMode(m.mode); draw(); } return; }
+    if (m.k === 'up' || m.k === 'down' || m.k === 'left' || m.k === 'right' || m.k === 'ok') { cur[m.k](); draw(); }
+  }
+  function linkStart(room) {
+    linkStop();
+    link = KabinetLink.connect(room, 'tv', {
+      msg: onLink,
+      status: function (s) { linkOn = s === 'on'; if (!linkOn) phones = 0; linkShow(); }
+    });
+  }
+  function linkStop() { if (link) link.close(); link = null; linkOn = false; phones = 0; }
+  function openLink() {
+    leaveHome(); showView(linkv);
+    var room = savedRoom();
+    if (!room) { room = KabinetLink.newRoom(); try { localStorage.setItem(LR, room); } catch (e) {} }
+    if (!link || !linkOn) linkStart(room);
+    renderLink(room);
+  }
+  function renewLink() { // старите телефони губят достъп
+    try { localStorage.removeItem(LR); } catch (e) {}
+    linkStop(); openLink();
+  }
+  function renderLink(room) {
+    var q = qrcode(0, 'M'); q.addData(phoneURL(room)); q.make();
+    linkv.innerHTML = '<header class="khead"><div><p class="eyebrow">Кабинет</p><h1>Телефонът като дистанционно</h1></div></header>' +
+      '<div class="lbox"><div class="qr">' + q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }) + '</div><div><p class="lead">1. Сканирайте кода с камерата на телефона.<br>2. Отворете страницата – бутоните излизат веднага.<br>3. Запазете я на началния екран на телефона. Следващия път не е нужно да сканирате.</p>' +
+      '<p class="calinfo" id="k-linkst"></p></div></div>' +
+      '<div class="hrow"><button class="btn primary" data-nav data-go="home">Готово</button><button class="btn" data-nav data-go="linknew">Нов код</button></div>' +
+      '<p class="khint">Който има кода, може да сменя тестовете на този екран. „Нов код“ изключва всички свързани досега телефони. Трябва интернет.</p>';
+    linkShow(); focusFirst(linkv);
+  }
+  function linkShow() {
+    var t = $('k-linkst'); if (!t || linkv.hidden) return;
+    t.textContent = !linkOn ? 'Свързване…' : phones ? '● Свързани телефони: ' + phones : 'Чака телефон…';
+  }
 
   /* ---------- Начален екран ---------- */
   function renderHome() {
@@ -465,6 +545,7 @@
       h += '<button class="tile" data-nav data-open="' + t[0] + '"><span class="tn">' + (i < 9 ? (i + 1) : '') + '</span><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small></button>';
     });
     h += '</div><div class="hrow"><button class="btn" data-nav data-go="settings">Настройки</button><button class="btn" data-nav data-go="calib">Калибриране</button>' +
+      (window.KabinetLink && window.qrcode ? '<button class="btn" data-nav data-go="link">Телефон</button>' : '') +
       (window.KabinetAndroid ? '' : '<button class="btn" data-nav data-go="fs">Цял екран</button>') +
       '<button class="btn ghost" data-nav data-go="logout">Изход от акаунта</button></div>' +
       '<p class="khint">Стрелки и OK · цифри 1–9 отварят тест · Назад връща тук' + (window.KabinetAndroid ? ', два пъти Назад затваря приложението' : '') + ' · версия ' + VERSION + '</p>';
@@ -589,7 +670,7 @@
       if (cur[k]) { cur[k](); draw(); }
       return;
     }
-    var v = !home.hidden ? home : !settings.hidden ? settings : calib;
+    var v = !home.hidden ? home : !settings.hidden ? settings : !linkv.hidden ? linkv : calib;
     if (v === calib && ARROWS[k]) {
       if (k === 'left') calPixel(-1); else if (k === 'right') calPixel(1); else calInch(k === 'up' ? 1 : -1);
       return;
@@ -616,6 +697,8 @@
       else if (g === 'settings') openSettings();
       else if (g === 'calib') openCalib();
       else if (g === 'calsave') calSave();
+      else if (g === 'link') openLink();
+      else if (g === 'linknew') renewLink();
       else if (g === 'fs') goFull(true);
       else if (g === 'logout') {
         // Изисква второ натискане, за да не се излезе от акаунта случайно с дистанционното.
@@ -663,7 +746,7 @@
       opts = opts || {};
       remote = opts.save ? { save: opts.save } : null;
       applyRemote(opts.data);
-      root = $('app'); home = $('k-home'); settings = $('k-settings'); calib = $('k-calib'); test = $('k-test');
+      root = $('app'); home = $('k-home'); settings = $('k-settings'); calib = $('k-calib'); linkv = $('k-link'); test = $('k-test');
       stage = $('k-stage'); info = $('k-info'); ctrls = $('k-ctrls');
       root.hidden = false;
       if (!root.dataset.bound) {
@@ -679,6 +762,7 @@
         document.addEventListener('visibilitychange', keepAwake);
       }
       goHome();
+      if (savedRoom() && !link) linkStart(savedRoom());
       keepAwake();
     },
     // Предпочитанията от акаунта пристигат след старта (или изобщо не пристигат без интернет).
@@ -687,7 +771,7 @@
       if (cur) draw();
       else if (!settings.hidden) { var a = document.activeElement; renderSettings(a && a.getAttribute('data-set')); if (!settings.contains(document.activeElement)) focusFirst(settings); }
     },
-    stop: function () { if (root) root.hidden = true; }
+    stop: function () { linkStop(); if (root) root.hidden = true; }
   };
   function renderHomeKeepFocus() {
     var a = document.activeElement, sel = a && home.contains(a) ? (a.dataset.open ? '[data-open="' + a.dataset.open + '"]' : a.dataset.go ? '[data-go="' + a.dataset.go + '"]' : '') : '';

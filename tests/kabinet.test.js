@@ -70,7 +70,7 @@ const ok = (c, m, extra) => { out.push((c ? 'PASS ' : 'FAIL ') + m + (extra !== 
   await key(p, 'ArrowRight'); ok(await act(p) === 'digits', '▶ мести фокуса');
   await key(p, 'ArrowDown'); ok(await act(p) === 'astig', '▼ към втория ред', await act(p));
   await key(p, 'ArrowDown'); ok(await act(p) === 'worth', '▼ към третия ред', await act(p));
-  await key(p, 'ArrowDown'); ok(['settings', 'calib', 'logout'].includes(await act(p)), '▼ към бутоните', await act(p));
+  await key(p, 'ArrowDown'); ok(['settings', 'calib', 'link', 'logout'].includes(await act(p)), '▼ към бутоните', await act(p));
   await key(p, 'ArrowUp', 4); await key(p, 'ArrowLeft', 4); ok(await act(p) === 'sloan', '◀ в края на реда не прескача към бутоните', await act(p));
   await key(p, 'ArrowRight', 5); ok(await act(p) === 'c', '▶ в края на реда остава на последната плочка', await act(p));
   await key(p, 'ArrowLeft', 4);
