@@ -1,0 +1,48 @@
+/* Общ вид за раздел „За професионалисти“ (цветовете и шрифтовете са като в Кабинета). */
+:root{
+  --bg:#F5F6F3; --surface:#FFFFFF; --ink:#10233A; --muted:#4A5E6E; --line:#D9DEE3;
+  --accent:#2F45D8; --accent-soft:#E3E7FD; --ok:#2F7A12; --alert:#B3261E; --alert-soft:#FCE4E1;
+  --display:'Unbounded','Arial Black',sans-serif; --body:'Commissioner',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:0 0 12px}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.4vw,25px);line-height:1.25;letter-spacing:-.4px;margin:44px 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.btn{font:inherit;font-weight:600;font-size:16px;border-radius:999px;padding:11px 22px;min-height:46px;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Вход */
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.abox{width:min(100%,460px);background:var(--surface);border-radius:24px;padding:clamp(22px,4vw,36px)}
+.abox img{height:40px;display:block;margin-bottom:18px}
+.abox h1{font-size:clamp(22px,4vw,28px);margin-bottom:8px}
+.abox p{margin:0 0 16px;color:var(--muted);font-size:16px}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:999px;padding:4px;margin:0 0 18px}
+.tabs button{flex:1;font:inherit;font-weight:600;font-size:15px;border:0;border-radius:999px;padding:10px;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.abox label{display:block;font-weight:600;font-size:15px;margin:0 0 12px}
+.abox label small{font-weight:400;color:var(--muted)}
+.abox input:not([type=checkbox]){display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.abox label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.check input{margin-top:3px;width:18px;height:18px;flex:none}
+.abox .btn{width:100%;margin-top:6px}
+.msg{border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 14px;background:var(--alert-soft);color:var(--alert)}
+.msg.info{background:var(--accent-soft);color:var(--ink)}
+.linkbtn{font:inherit;font-size:15px;background:none;border:0;color:var(--accent);cursor:pointer;padding:8px 0;text-decoration:underline}
+.back{display:inline-block;margin-top:14px;font-size:15px;color:var(--muted)}
+
+/* Вътрешни страници */
+.wrap{max-width:1100px;margin:0 auto;padding:20px 20px 64px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-bottom:36px}
+.top img{height:44px;display:block}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--muted);font-size:15px}
+.tools{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tools a{display:block;height:100%;background:var(--surface);border:2px solid transparent;border-radius:20px;padding:24px;color:var(--ink);text-decoration:none}
+.tools a:hover{border-color:var(--accent)}
+.tools b{display:block;font-family:var(--display);font-weight:500;font-size:20px;color:var(--accent);margin-bottom:8px}
+@media print{.top,.auth{display:none}body{background:#fff}}

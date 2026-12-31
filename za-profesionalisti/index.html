@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>За професионалисти | i.Optics</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Инструменти за оптики, оптометристи и офталмолози. Вход след регистрация.">
+<link rel="icon" href="/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Unbounded:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/za-profesionalisti/vhod.css">
+</head>
+<body>
+<main class="auth" id="auth"></main>
+<div id="app" hidden>
+<div class="wrap">
+  <header class="top"><a href="/"><img src="/images/logo.png" alt="i.Optics, към сайта"></a>
+    <div class="who"><span data-user></span><button class="linkbtn" type="button" data-logout>Изход</button></div></header>
+  <main>
+    <h1>За професионалисти</h1>
+    <p class="lead">Инструменти от i.Optics за колеги от други оптики.</p>
+    <ul class="tools">
+      <li><a href="/kabinet/"><b>Кабинет</b>Дигитална таблица за изследване на зрението. За телевизор или монитор в кабинета, с телефон като дистанционно.</a></li>
+      <li><a href="/za-profesionalisti/dopuski"><b>Допуски за центриране</b>Калкулатор и таблици по БДС EN ISO 21987:2017 за готови очила с еднофокусни лещи.</a></li>
+    </ul>
+  </main>
+</div>
+</div>
+<script src="/kabinet/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/za-profesionalisti/vhod.js"></script>
+</body>
+</html>

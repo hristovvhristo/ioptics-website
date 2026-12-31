@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Допуски за центриране | i.Optics</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Калкулатор и таблици за допуските при центриране на еднофокусни очила по БДС EN ISO 21987:2017.">
+<link rel="icon" href="/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Unbounded:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/za-profesionalisti/vhod.css">
+<style>
+.crumb{font-size:15px;color:var(--muted);margin:0 0 14px}
+form{margin:28px 0 0;display:grid;gap:14px}
+#res{background:var(--surface);border-radius:20px;padding:18px 22px;display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#res strong{display:block;font-family:var(--display);font-weight:700;font-size:25px;line-height:1.2}
+#res b{font-size:21px}#res small{display:block;font-size:14px;color:var(--muted)}
+.ok{color:var(--ok)}.bad{color:var(--alert)}
+.eyes{display:grid;gap:14px}
+fieldset{--p:18px;min-width:0;border:0;margin:0;background:var(--surface);border-radius:20px;padding:var(--p);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+legend{float:left;grid-column:1/-1;font-weight:600;font-size:19px;padding:0}
+fieldset label{grid-column:span 2;font-size:14px;color:var(--muted);display:flex;flex-direction:column;justify-content:end;gap:4px}
+fieldset label.h{grid-column:span 3}
+fieldset input{font:600 17px var(--body);width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+fieldset svg{grid-column:1/-1;width:calc(100% + var(--p));height:auto;max-height:220px}
+#Lg{margin-left:calc(0px - var(--p))}
+form .btn{justify-self:start}
+.note{font-size:15px;color:var(--muted);max-width:72ch;margin:12px 0 0}
+.two{display:grid;gap:20px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600;color:var(--muted)}td:first-child{font-weight:600}
+ul.src{padding-left:20px;margin:0;max-width:75ch}ul.src li{margin:6px 0}
+/* Дясното око е отляво, лявото отдясно, както се гледа пациентът. Едно под друго са само на телефон. */
+@media(min-width:560px){.eyes{grid-template-columns:1fr 1fr}#res{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:560px) and (max-width:760px){.eyes{gap:10px}fieldset{--p:14px;gap:10px 8px}fieldset label{font-size:13px}fieldset input{padding:0 9px}#res{gap:10px 16px;padding:16px 18px}#res strong{font-size:20px}#res b{font-size:18px}}
+@media print{@page{size:A4;margin:12mm}body{font-size:12px}.wrap{padding:0;max-width:none}form,.crumb{display:none}h1{font-size:24px}h2{font-size:15px;margin:16px 0 5px;break-after:avoid}table{font-size:11.5px}th,td{padding:4px 6px 4px 0}th,.note{font-size:10.5px}.two{grid-template-columns:1fr 1fr;break-inside:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="auth" id="auth"></main>
+<div id="app" hidden>
+<div class="wrap">
+  <header class="top"><a href="/"><img src="/images/logo.png" alt="i.Optics, към сайта"></a>
+    <div class="who"><span data-user></span><button class="linkbtn" type="button" data-logout>Изход</button></div></header>
+  <main>
+  <p class="crumb"><a href="/za-profesionalisti/">За професионалисти</a> / Допуски за центриране</p>
+  <h1>Допуски за центриране</h1>
+  <p class="lead">Готови очила с еднофокусни лещи, сравнени с поръчката. По БДС EN ISO 21987:2017.</p>
+
+  <form id="f">
+    <div id="res" aria-live="polite"></div>
+    <div class="eyes" id="eyes"></div>
+    <button class="btn" type="button" id="z">Изравни измереното с поръчаното</button>
+    <p class="note" style="margin:0">Показан е пример: очила за четене +2.50, поръчани на 30/30 mm, но монтирани на 32/32 mm. Изчислението е за очила без предписана призма. Крайната проверка е с фокометър в поръчаните точки на центриране.</p>
+  </form>
+
+  <h2>За далеч и за близо допускът е един и същ</h2>
+  <p class="lead" style="margin-bottom:16px">Различава се само разстоянието, спрямо което се мери: PD за далеч или поръчаното разстояние за близо.</p>
+  <div class="two">
+    <div class="scroll"><table><thead><tr><th>Най-силен диоптър*</th><th>Общо отклонение по ширина</th><th>Разлика по височина</th></tr></thead><tbody id="mm"></tbody></table></div>
+    <div><table><thead><tr><th>Допуск в призма</th><th>По ширина</th><th>По височина</th></tr></thead><tbody>
+      <tr><td>По-слаби лещи</td><td>0.67 Δ<br>до 3.37 D</td><td>0.50 Δ<br>до 5.00 D</td></tr>
+      <tr><td>По-силни лещи</td><td>призмата от 2.0 mm изместване</td><td>призмата от 1.0 mm изместване</td></tr></tbody></table>
+      <p class="note">* Най-голямото число без знака, от сферата и от сбора сфера + цилиндър на двете лещи. Милиметрите са изчислени за две еднакви лещи и са закръглени надолу. „Общо“ е сборът за двете очи, не за всяко поотделно.</p>
+      <p class="note">Важи и при предписана призма до 2.00 Δ. При по-голяма призма допускът е по-широк и тук не е показан.</p></div>
+  </div>
+
+  <h2>Какво се промени спрямо изданието от 2009 г.</h2>
+  <div class="scroll"><table><thead><tr><th>Правило за еднофокусни</th><th>2009 г., отменено</th><th>2017 г., в сила</th></tr></thead><tbody>
+    <tr><td>Кой диоптър определя допуска</td><td>най-слабият от двете лещи</td><td><b>най-силният от двете лещи</b></td></tr>
+    <tr><td>Граница слаби / силни лещи, по ширина</td><td>3.25 D</td><td><b>3.37 D</b></td></tr>
+    <tr><td>Граница слаби / силни лещи, по височина</td><td>5.00 D</td><td>без промяна</td></tr>
+    <tr><td>Допуски в призма, ос, сила и адиция</td><td>същите числа</td><td>без промяна</td></tr></tbody></table></div>
+  <p class="note">Пример: дясно −2.00, ляво −6.00. По ширина старото правило дава 0.67 Δ, а сегашното 1.20 Δ. По височина е било 0.50 Δ, сега е 0.60 Δ.</p>
+
+  <h2>Ос и сила</h2>
+  <div class="two">
+    <div><table><thead><tr><th>Цилиндър, D</th><th>Допуск за оста</th></tr></thead><tbody id="ax"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Най-силен меридиан, D</th><th>Всеки меридиан</th><th>Цилиндър до 0.75</th><th>над 0.75 до 4.00</th></tr></thead><tbody id="pw"></tbody></table>
+      <p class="note">За еднофокусни и бифокални. Адиция: ±0.12 D до 4.00 D и ±0.18 D над 4.00 D.</p></div>
+  </div>
+
+  <h2>Откъде са числата</h2>
+  <ul class="src">
+    <li>Допуските са от ISO 21987:2017, таблици 1, 3, 4 и 5. Милиметрите са изчислени от нас по тях.</li>
+    <li>В каталога на БИС стандартът е отбелязан като публикуван (проверено на 31.12.2026 г.). ISO подготвя ново издание.</li>
+    <li>Прогресивните и бифокалните сегменти не са включени, защото още не сме потвърдили числата за тях в пълния текст.</li>
+    <li>Страницата е помощно средство. При спор е меродавен текстът на стандарта.</li>
+  </ul>
+  <p class="note">Източници: <a href="https://bds-bg.org/bg/project/show/bds:proj:100534">каталог на БИС</a>, <a href="https://cdn.standards.iteh.ai/samples/65161/e40599238caa46209c63acaa2b17f61e/ISO-21987-2017.pdf">ISO 21987:2017, откъс на френски с таблица 5</a>, <a href="https://cdn.standards.iteh.ai/samples/65161/eb339d4bf0374be8b87f375056f646f5/ISO-21987-2017.pdf">откъс на английски</a>, <a href="https://cdn.standards.iteh.ai/samples/50656/5114179ddbcc4148a2f724f0228bd48e/ISO-21987-2009.pdf">ISO 21987:2009, откъс</a>, <a href="https://www.iso.org/standard/87204.html">ISO, ново издание</a>.</p>
+  </main>
+</div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var n = function (x) { return x.toFixed(2).replace('-', '−'); };
+  // Приема точка и запетая (показва се винаги с точка) и всякакъв знак за минус; празно или неясно поле дава NaN.
+  var parse = function (s) { s = s.replace(/\s/g, '').replace(',', '.').replace(/^[−–—]/, '-'); return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN; };
+  var num = function (i) { return parse($(i).value); };
+  // Подрежда написаното: 1 става +1.00 при диоптрите и 1.0 при милиметрите. Не закръгля, само допълва с нули.
+  var DEC = { s: 2, c: 2, a: 0, p: 1, q: 1, h: 1, k: 1 };
+  function tidy(k, text) {
+    var x = parse(text); if (!isFinite(x)) return text;
+    var d = Math.max(DEC[k], (String(Math.abs(x)).split('.')[1] || '').length);
+    return (x < 0 ? '−' : x > 0 && DEC[k] === 2 ? '+' : '') + Math.abs(x).toFixed(d);
+  }
+  var F = [['s', 'Сфера', '+2.50'], ['c', 'Цилиндър', '0.00'], ['a', 'Ос, °', '0'], ['p', 'Поръчано PD, mm', '30'], ['q', 'Измерено PD, mm', '32'], ['h', 'Поръчана височина, mm', '18'], ['k', 'Измерена височина, mm', '18']];
+  $('eyes').innerHTML = [['R', 'Дясно око'], ['L', 'Ляво око']].map(function (e) {
+    return '<fieldset><legend>' + e[1] + '</legend>' + F.map(function (f, i) {
+      return '<label' + (i > 2 ? ' class="h"' : '') + '>' + f[1] + '<input id="' + e[0] + f[0] + '" inputmode="text" autocomplete="off" value="' + tidy(f[0], f[2]) + '"></label>';
+    }).join('') + '<svg id="' + e[0] + 'g" viewBox="0 0 320 170" preserveAspectRatio="' + (e[0] === 'R' ? 'xMaxYMid' : 'xMinYMid') + '" role="img" aria-label="' + e[1] + ': поръчана и измерена точка"></svg></fieldset>';
+  }).join('');
+  function eye(e) { var o = {}; F.forEach(function (f) { o[f[0]] = num(e + f[0]); }); return o; }
+
+  // Призма в поръчаната точка (правило на Прентис с цилиндър); x е надясно за гледащия, изместването е в cm.
+  function prism(o, side) {
+    var t = o.a * Math.PI / 180, sn = Math.sin(t), cs = Math.cos(t), xx = o.s + o.c * sn * sn, yy = o.s + o.c * cs * cs, xy = -o.c * sn * cs;
+    var dx = side * (o.q - o.p) / 10, dy = (o.k - o.h) / 10;
+    return [xx * dx + xy * dy, xy * dx + yy * dy];
+  }
+  // ISO 21987:2017, таблица 5, предписана призма до 2,00 Δ; P е най-силният диоптър на двете лещи.
+  function limits(P) { return [P <= 3.37 ? 0.67 : 0.2 * P, P <= 5 ? 0.5 : 0.1 * P]; }
+  function calc(R, L) {
+    var P = Math.max(Math.abs(R.s), Math.abs(R.s + R.c), Math.abs(L.s), Math.abs(L.s + L.c)), r = prism(R, -1), l = prism(L, 1), t = limits(P);
+    var H = l[0] - r[0], V = r[1] - l[1], E = 1e-6;
+    return { P: P, H: H, V: V, th: t[0], tv: t[1], ok: Math.abs(H) <= t[0] + E && Math.abs(V) <= t[1] + E };
+  }
+  function pic(e, o, ok) {
+    var S = 13, X = 160, Y = 80, cl = function (x) { return Math.max(-5.6, Math.min(5.6, x)); }, g = '', i;
+    var dx = cl((e === 'R' ? -1 : 1) * (o.q - o.p)), dy = cl(o.k - o.h), R = e === 'R';
+    for (i = -5; i <= 5; i++) g += '<path d="M' + (X + i * S) + ' ' + (Y - 65) + 'v130M' + (X - 65) + ' ' + (Y + i * S) + 'h130" stroke="var(--line)"/>';
+    $(e + 'g').innerHTML = // половин мост откъм носа; двете половини се гледат една друга
+      '<path d="' + (R ? 'M246 31C266 20 292 15 320 15' : 'M74 31C54 20 28 15 0 15') + '" fill="none" stroke="var(--accent)" stroke-width="8"/>' +
+      '<ellipse cx="160" cy="80" rx="112" ry="76" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>' + g +
+      '<path d="M' + (X - 10) + ' ' + Y + 'h20M' + X + ' ' + (Y - 10) + 'v20" stroke="var(--ink)" stroke-width="2.5"/>' +
+      '<circle cx="' + (X + dx * S) + '" cy="' + (Y - dy * S) + '" r="6" fill="var(--' + (ok ? 'ok' : 'alert') + ')"/>' +
+      '<text x="' + (R ? 2 : 20) + '" y="166" font-size="13" fill="var(--muted)">' + (R ? 'темпорално' : 'назално') + '</text>' +
+      '<text x="' + (R ? 300 : 318) + '" y="166" font-size="13" text-anchor="end" fill="var(--muted)">' + (R ? 'назално' : 'темпорално') + '</text>';
+  }
+  function draw() {
+    var R = eye('R'), L = eye('L');
+    var bad = [R, L].some(function (o) { return Object.keys(o).some(function (k) { return !isFinite(o[k]); }); });
+    if (bad) { $('res').innerHTML = '<div><strong>Попълнете полетата</strong><small>Във всяко поле трябва да има число, например −2.25 или 0.</small></div>'; return; }
+    var c = calc(R, L), dir = Math.abs(c.H) < 0.005 ? '' : c.H > 0 ? ', база навън' : ', база навътре';
+    pic('R', R, c.ok); pic('L', L, c.ok);
+    $('res').innerHTML = '<div><strong class="' + (c.ok ? 'ok' : 'bad') + '">' + (c.ok ? 'В допуск' : 'Извън допуск') + '</strong><small>Най-силен диоптър: ' + n(c.P) + '&nbsp;D</small></div>' +
+      '<div>По ширина<br><b>' + n(Math.abs(c.H)) + ' Δ' + dir + '</b><small>Допуск ' + n(c.th) + ' Δ</small></div>' +
+      '<div>По височина<br><b>' + n(Math.abs(c.V)) + ' Δ</b><small>Допуск ' + n(c.tv) + ' Δ</small></div>';
+  }
+  function mm(x) { return (Math.floor(x * 10 + 1e-6) / 10).toFixed(1) + ' mm'; }
+  function rows(id, a) { $(id).innerHTML = a.map(function (r) { return '<tr><td>' + r.join('</td><td>') + '</td></tr>'; }).join(''); }
+  rows('mm', [1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8].map(function (P) { var t = limits(P); return [n(P) + ' D', mm(t[0] * 10 / P), mm(t[1] * 10 / P)]; }));
+  rows('ax', [['0.12 – 0.25', '±16°'], ['над 0.25 до 0.50', '±9°'], ['над 0.50 до 0.75', '±6°'], ['над 0.75 до 1.50', '±4°'], ['над 1.50 до 2.50', '±3°'], ['над 2.50', '±2°']]);
+  rows('pw', [['0 – 3.00', '0.12', '0.09', '0.12'], ['над 3.00 до 6.00', '0.12', '0.12', '0.12'], ['над 6.00 до 9.00', '0.12', '0.12', '0.18'], ['над 9.00 до 12.00', '0.18', '0.12', '0.18'], ['над 12.00 до 20.00', '0.25', '0.18', '0.25']]
+    .map(function (r) { return [r[0]].concat(r.slice(1).map(function (x) { return '±' + x + ' D'; })); }));
+  $('f').addEventListener('input', draw);
+  $('f').addEventListener('change', function (e) { e.target.value = tidy(e.target.id[1], e.target.value); draw(); }); // при излизане от полето или Enter
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('z').onclick = function () { ['R', 'L'].forEach(function (e) { $(e + 'q').value = $(e + 'p').value; $(e + 'k').value = $(e + 'h').value; }); draw(); };
+  window.Dopuski = { calc: calc };
+  draw();
+})();
+</script>
+<script src="/kabinet/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/za-profesionalisti/vhod.js"></script>
+</body>
+</html>
