@@ -539,7 +539,7 @@
     var cal = calibrated() ? '<span class="ok">● Калибриран · екран ≈ ' + fmtNum(mmPx() * screenDiagPx() / 25.4, 0) + '″</span>'
       : S.pitch > 0 ? '<span class="warn">● Екранът е сменен – калибрирайте отново</span>'
       : '<span class="warn">● Не е калибриран – размерите са приблизителни</span>';
-    var h = '<header class="khead"><div><p class="eyebrow">i.Optics · Кабинет</p><h1>Таблица за зрение</h1></div>' +
+    var h = '<header class="khead"><div><p class="eyebrow">' + (window.KabinetAndroid ? 'i.Optics · Кабинет' : '<a class="kback" href="/za-profesionalisti/">← За професионалисти</a>') + '</p><h1>Таблица за зрение</h1></div>' +
       '<div class="kstat">' + cal + '<span>Разстояние ' + esc(fmtDist()) + (S.mirror ? ' · огледало' : '') + '</span>' + (user ? '<span>' + esc(user) + '</span>' : '') + '</div></header><div class="tiles">';
     TILES.forEach(function (t, i) {
       h += '<button class="tile" data-nav data-open="' + t[0] + '"><span class="tn">' + (i < 9 ? (i + 1) : '') + '</span><b>' + esc(t[1]) + '</b><small>' + esc(t[2]) + '</small></button>';
